@@ -1,3 +1,7 @@
 .vercel
 .env*
 desktop.ini
+_build/
+index.novo.html
+openclaw/
+tools/

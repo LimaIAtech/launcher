@@ -3,312 +3,95 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Lima IA tech · Painel</title>
+<title>Lima IA tech · Ferramentas</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 0 84 72'%3E%3Cdefs%3E%3ClinearGradient id='v1' x1='4' y1='4' x2='68' y2='68' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%235AAAE8'/%3E%3Cstop offset='100%25' stop-color='%2300C4FF'/%3E%3C/linearGradient%3E%3ClinearGradient id='v2' x1='4' y1='68' x2='68' y2='4' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2300C4FF' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%235AAAE8' stop-opacity='0.15'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='-4' y='0' width='84' height='72' rx='16' fill='%230a1628'/%3E%3Cpath d='M 36,4 C 36,4 42,4 52,14 C 62,24 68,36 68,36 C 68,36 68,42 58,52 C 48,62 36,68 36,68 C 36,68 30,68 20,58 C 10,48 4,36 4,36 C 4,36 4,30 14,20 C 24,10 36,4 36,4 Z' stroke='url(%23v1)' stroke-width='3' fill='none'/%3E%3Cpath d='M 20,36 L 36,36' stroke='url(%23v1)' stroke-width='3.6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M 36,36 L 36,20' stroke='url(%23v1)' stroke-width='3.6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M 36,36 L 73,36' stroke='url(%23v1)' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M 36,36 L 36,52' stroke='url(%23v2)' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='36' r='3.6' fill='%235AAAE8' opacity='0.75'/%3E%3Ccircle cx='36' cy='36' r='6.5' fill='%230F1E3C'/%3E%3Ccircle cx='36' cy='36' r='6.5' stroke='url(%23v1)' stroke-width='2.2' fill='none'/%3E%3Ccircle cx='36' cy='36' r='2.6' fill='%2300C4FF'/%3E%3Ccircle cx='73' cy='36' r='4.8' fill='%2300C4FF'/%3E%3Ccircle cx='36' cy='20' r='3.4' fill='%235AAAE8' opacity='0.7'/%3E%3Ccircle cx='36' cy='52' r='2.6' fill='%235AAAE8' opacity='0.3'/%3E%3C/svg%3E"/>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600&family=DM+Mono:wght@500&display=swap" rel="stylesheet"/>
 <script>
-  fetch('/api/me').then(r => { if (!r.ok) window.location.replace('/login.html'); });
+  fetch('/api/me').then(r => { if (!r.ok) window.location.replace('/login.html'); }).catch(() => {});
 </script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --bg: #0a1628;
-    --surface: #111e38;
-    --surface2: #172544;
-    --cyan: #00C4FF;
-    --blue: #5AAAE8;
-    --light: #EBF2FB;
-    --muted: #6b8db5;
-    --border: rgba(90,170,232,0.15);
-    --border-hover: rgba(0,196,255,0.6);
-    --glow: rgba(0,196,255,0.18);
+    --bg: #0B1626; --surface: #16273F; --surface-2: #1C304C;
+    --text: #EAF1FB; --text-2: #B9CCE3; --muted: #8CA9C9;
+    --line: rgba(255,255,255,0.08); --line-2: rgba(255,255,255,0.16);
+    --cyan: #00C4FF; --ease: cubic-bezier(0.2, 0, 0, 1);
   }
-
-  body {
-    background: var(--bg);
-    font-family: 'Nunito', sans-serif;
-    color: var(--light);
-    min-height: 100vh;
-    padding: 2rem 1.5rem 3rem;
-  }
-
-  .wrapper {
-    width: 100%;
-    max-width: 1520px;
-    margin: 0 auto;
-  }
-
-  /* ── Header ── */
-  header {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 2.5rem;
-  }
-
-  .header-logo {
-    display: flex;
-    align-items: center;
-    justify-self: start;
-    min-width: 0;
-  }
-
-  .header-logo svg {
-    width: 100%;
-    max-width: 340px;
-    height: auto;
-    display: block;
-  }
-
-  .header-text {
-    justify-self: center;
-    text-align: center;
-  }
-
-  .header-text p {
-    font-size: 11px;
-    color: var(--blue);
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-top: 4px;
-    white-space: nowrap;
-  }
-
-  /* ── Seções ── */
-  section { margin-bottom: 2.5rem; }
-
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 1rem;
-  }
-
-  .section-bar {
-    width: 3px; height: 18px;
-    background: var(--cyan);
-    border-radius: 2px;
-  }
-
-  .section-label {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--blue);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  /* ── Grid de cards ── */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-    gap: 12px;
-  }
-
-  /* ── Card ── */
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 16px 15px 14px;
-    cursor: pointer;
-    text-decoration: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    position: relative;
-    overflow: hidden;
-    transition:
-      transform 0.22s cubic-bezier(0.34,1.56,0.64,1),
-      border-color 0.2s ease,
-      background 0.2s ease,
-      box-shadow 0.22s ease;
-    will-change: transform;
-  }
-
-  .card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% 0%, rgba(0,196,255,0.08) 0%, transparent 70%);
-    opacity: 0;
-    transition: opacity 0.25s ease;
-    pointer-events: none;
-  }
-
-  .card:hover {
-    transform: translateY(-4px) scale(1.025);
-    border-color: var(--border-hover);
-    background: var(--surface2);
-    box-shadow:
-      0 0 0 1px rgba(0,196,255,0.25),
-      0 8px 32px rgba(0,196,255,0.12),
-      0 2px 8px rgba(0,0,0,0.4);
-  }
-
-  .card:hover::before { opacity: 1; }
-
-  .card:active {
-    transform: translateY(-1px) scale(1.01);
-    transition-duration: 0.08s;
-  }
-
-  .card.no-link {
-    cursor: default;
-    opacity: 0.55;
-  }
-
-  .card.no-link:hover {
-    transform: none;
-    border-color: var(--border);
-    background: var(--surface);
-    box-shadow: none;
-  }
-
-  .card.no-link:hover::before { opacity: 0; }
-
-  /* ── Ícone do card ── */
-  .card-icon {
-    width: 40px; height: 40px;
-    border-radius: 11px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 21px;
-    flex-shrink: 0;
-    transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1);
-  }
-
-  .card:hover .card-icon {
-    transform: scale(1.12) rotate(-3deg);
-  }
-
-  .card.no-link:hover .card-icon { transform: none; }
-
-  /* ── Textos do card ── */
-  .card-name {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--light);
-    line-height: 1.3;
-  }
-
-  .card-desc {
-    font-size: 11.5px;
-    color: var(--muted);
-    line-height: 1.45;
-    font-weight: 500;
-  }
-
-  .badge-local {
-    display: inline-block;
-    font-size: 9px;
-    font-weight: 700;
-    background: rgba(90,170,232,0.12);
-    color: var(--blue);
-    border-radius: 5px;
-    padding: 2px 7px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    width: fit-content;
-    margin-top: 2px;
-  }
-
-  /* ── Partícula animada no hover (shimmer line) ── */
-  .card::after {
-    content: '';
-    position: absolute;
-    top: 0; left: -100%;
-    width: 60%; height: 100%;
-    background: linear-gradient(105deg, transparent 40%, rgba(0,196,255,0.07) 50%, transparent 60%);
-    transition: none;
-    pointer-events: none;
-  }
-
-  .card:hover::after {
-    animation: shimmer 0.55s ease forwards;
-  }
-
-  @keyframes shimmer {
-    from { left: -100%; }
-    to   { left: 160%; }
-  }
-
-  /* ── Ações do header ── */
-  .header-actions { justify-self: end; display: flex; align-items: center; gap: 8px; }
-  .hbtn { background: rgba(90,170,232,0.1); border: 1px solid rgba(90,170,232,0.2); border-radius: 9px; padding: 7px; cursor: pointer; display: flex; align-items: center; color: var(--blue); transition: background 0.2s, color 0.2s; }
-  .hbtn:hover { background: rgba(0,196,255,0.15); color: var(--cyan); }
-
-  /* ── Modal de troca de senha ── */
-  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 1.5rem; }
+  body { background: var(--bg); color: var(--text); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 24px 32px 48px; }
+  header { display: flex; align-items: center; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--line); margin-bottom: 32px; }
+  .logo svg { height: 40px; width: auto; display: block; }
+  .titulo { font-size: 14px; color: var(--muted); font-weight: 500; padding-left: 24px; border-left: 1px solid var(--line); }
+  .busca { margin-left: auto; position: relative; width: 280px; }
+  .busca input { width: 100%; height: 36px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; color: var(--text); font: inherit; padding: 0 36px 0 12px; outline: none; transition: border-color .15s var(--ease); }
+  .busca input::placeholder { color: var(--muted); }
+  .busca input:focus { border-color: var(--cyan); }
+  .busca kbd { position: absolute; right: 8px; top: 8px; font: 500 11px/18px 'DM Mono', ui-monospace, monospace; color: var(--muted); border: 1px solid var(--line-2); border-radius: 4px; padding: 0 6px; }
+  .acoes { display: flex; gap: 8px; }
+  .hbtn { width: 36px; height: 36px; display: grid; place-items: center; background: transparent; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); cursor: pointer; transition: color .15s var(--ease), border-color .15s var(--ease); }
+  .hbtn:hover { color: var(--text); border-color: var(--line-2); }
+  section { margin-bottom: 32px; }
+  section h2 { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); gap: 8px; }
+  .card { display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: inherit; text-decoration: none; transition: background-color .15s var(--ease), border-color .15s var(--ease); }
+  .card:hover { background: var(--surface-2); border-color: var(--line-2); }
+  .card:hover .icon { color: var(--cyan); }
+  .card:focus-visible, .hbtn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .card:active { transform: scale(0.99); }
+  .icon { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 8px; background: rgba(255,255,255,0.04); color: var(--text-2); transition: color .15s var(--ease); }
+  .icon svg { width: 18px; height: 18px; }
+  .txt { min-width: 0; display: flex; flex-direction: column; }
+  .name { font-weight: 600; font-size: 14px; line-height: 20px; }
+  .desc { font-size: 12px; line-height: 16px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vazio { display: none; color: var(--muted); padding: 24px 0; }
+  .card[hidden], section[hidden] { display: none; }
+  /* modal de senha (mesma função de antes) */
+  .overlay { position: fixed; inset: 0; background: rgba(5,10,20,0.7); z-index: 100; display: none; align-items: center; justify-content: center; padding: 24px; }
   .overlay.open { display: flex; }
-  .modal { background: #111e38; border: 1px solid rgba(90,170,232,0.25); border-radius: 18px; padding: 2rem; width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 1.25rem; }
-  .modal h2 { font-size: 16px; font-weight: 800; color: var(--light); }
-  .modal label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; display: block; margin-bottom: 5px; }
-  .modal input { width: 100%; background: var(--bg); border: 1px solid rgba(90,170,232,0.2); border-radius: 9px; padding: 11px 13px; font-size: 14px; font-family: 'Nunito', sans-serif; color: var(--light); outline: none; transition: border-color 0.2s; }
+  .modal { background: var(--surface); border: 1px solid var(--line-2); border-radius: 16px; padding: 24px; width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 16px; }
+  .modal h2 { font-size: 16px; font-weight: 600; }
+  .modal label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+  .modal input { width: 100%; height: 40px; background: var(--bg); border: 1px solid var(--line-2); border-radius: 8px; padding: 0 40px 0 12px; font: inherit; color: var(--text); outline: none; }
   .modal input:focus { border-color: var(--cyan); }
   .field-wrap { position: relative; }
-  .field-wrap input { padding-right: 42px; }
   .toggle-eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; padding: 4px; cursor: pointer; color: var(--muted); display: flex; }
-  .toggle-eye:hover { color: var(--light); }
-  .toggle-eye svg { display: block; }
-  .toggle-eye .icon-on { display: none; }
-  .toggle-eye.visible .icon-off { display: none; }
-  .toggle-eye.visible .icon-on { display: block; }
-  .modal-err { font-size: 12px; color: #f87171; background: rgba(248,113,113,0.1); border-radius: 8px; padding: 9px 12px; display: none; }
-  .modal-err.show { display: block; }
-  .modal-ok { font-size: 12px; color: #4ade80; background: rgba(74,222,128,0.1); border-radius: 8px; padding: 9px 12px; display: none; }
-  .modal-ok.show { display: block; }
+  .toggle-eye .icon-on { display: none; } .toggle-eye.visible .icon-off { display: none; } .toggle-eye.visible .icon-on { display: block; }
+  .modal-err, .modal-ok { font-size: 13px; border-radius: 8px; padding: 8px 12px; display: none; }
+  .modal-err { color: #F0778A; background: rgba(240,119,138,0.12); } .modal-ok { color: #3FCB92; background: rgba(63,203,146,0.12); }
+  .modal-err.show, .modal-ok.show { display: block; }
   .modal-btns { display: flex; gap: 8px; }
-  .modal-btns button { flex: 1; padding: 11px; border-radius: 9px; font-size: 14px; font-weight: 700; font-family: 'Nunito', sans-serif; cursor: pointer; border: none; transition: opacity 0.2s; }
-  .btn-save { background: var(--cyan); color: #0a1628; }
-  .btn-save:hover { opacity: 0.88; }
-  .btn-save:disabled { opacity: 0.5; cursor: not-allowed; }
-  .btn-cancel { background: rgba(90,170,232,0.1); color: var(--blue); border: 1px solid rgba(90,170,232,0.2) !important; }
-  .btn-cancel:hover { background: rgba(90,170,232,0.18); }
-
-  /* ── Responsivo ── */
-  @media (max-width: 640px) {
-    header { gap: 10px; margin-bottom: 1.75rem; }
-    .header-logo svg { max-width: 220px; }
-    .header-actions { gap: 6px; }
+  .modal-btns button { flex: 1; height: 40px; border-radius: 8px; font: 600 14px 'Nunito', sans-serif; cursor: pointer; border: 1px solid transparent; }
+  .btn-save { background: var(--cyan); color: #0B1626; } .btn-save:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-cancel { background: transparent; color: var(--text-2); border-color: var(--line-2) !important; }
+  @media (max-width: 760px) {
+    .wrap { padding: 16px 16px 40px; }
+    header { flex-wrap: wrap; gap: 12px; }
+    .titulo { display: none; }
+    .busca { order: 3; width: 100%; margin-left: 0; }
+    .busca kbd { display: none; }
+    .acoes { margin-left: auto; }
+    .logo svg { height: 32px; }
   }
-
-  @media (max-width: 480px) {
-    body {
-    padding: 1.25rem 1rem 2.5rem; }
-    .grid { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; }
-    .header-logo svg { max-width: 170px; }
-  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-
-<div class="wrapper">
+<div class="wrap">
 <header>
-  <div class="header-logo">
-    <svg viewBox="3 0 208 72" width="340" height="45" xmlns="http://www.w3.org/2000/svg"> <defs> <linearGradient id="v1" x1="4" y1="4" x2="68" y2="68" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#5AAAE8"/><stop offset="100%" stop-color="#00C4FF"/></linearGradient> <linearGradient id="v2" x1="4" y1="68" x2="68" y2="4" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00C4FF" stop-opacity="0.45"/><stop offset="100%" stop-color="#5AAAE8" stop-opacity="0.15"/></linearGradient> </defs> <path d="M 36,4 C 36,4 42,4 52,14 C 62,24 68,36 68,36 C 68,36 68,42 58,52 C 48,62 36,68 36,68 C 36,68 30,68 20,58 C 10,48 4,36 4,36 C 4,36 4,30 14,20 C 24,10 36,4 36,4 Z" stroke="url(#v1)" stroke-width="2.2" fill="none"/> <path d="M 20,36 L 36,36" stroke="url(#v1)" stroke-width="2.8" fill="none" stroke-linecap="round"/> <path d="M 36,36 L 36,20" stroke="url(#v1)" stroke-width="2.8" fill="none" stroke-linecap="round"/> <path d="M 36,36 L 73,36" stroke="url(#v1)" stroke-width="3.2" fill="none" stroke-linecap="round"/> <path d="M 36,36 L 36,52" stroke="url(#v2)" stroke-width="2" fill="none" stroke-linecap="round"/> <circle cx="20" cy="36" r="3" fill="#5AAAE8" opacity="0.75"/> <circle cx="36" cy="36" r="5.5" fill="#0F1E3C"/><circle cx="36" cy="36" r="5.5" stroke="url(#v1)" stroke-width="1.8" fill="none"/><circle cx="36" cy="36" r="2.2" fill="#00C4FF"/> <circle cx="73" cy="36" r="4" fill="#00C4FF"/><circle cx="73" cy="36" r="7" fill="#00C4FF" opacity="0.11"/> <circle cx="36" cy="20" r="2.8" fill="#5AAAE8" opacity="0.7"/><circle cx="36" cy="52" r="2.2" fill="#5AAAE8" opacity="0.3"/> <text x="84" y="44" font-family="'Nunito',Arial,sans-serif" font-size="30" font-weight="800"><tspan fill="#FFF">Lima</tspan><tspan fill="#00C4FF" font-weight="900">IA</tspan></text> </svg>
-  </div>
-  <div class="header-text">
-    <p>Painel de Ferramentas</p>
-  </div>
-  <div class="header-actions">
-    <button class="hbtn" title="Trocar senha" onclick="document.getElementById('modalPwd').classList.add('open')">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M12 11.5V7a4 4 0 0 1 8 0v4"/><rect x="10" y="11" width="10" height="10" rx="2"/></svg>
-    </button>
-    <button class="hbtn" title="Sair" onclick="handleLogout()">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-    </button>
+  <div class="logo"><svg viewBox="3 0 208 72" role="img" aria-label="Lima IA tech" xmlns="http://www.w3.org/2000/svg"> <defs> <linearGradient id="v1" x1="4" y1="4" x2="68" y2="68" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#5AAAE8"/><stop offset="100%" stop-color="#00C4FF"/></linearGradient> <linearGradient id="v2" x1="4" y1="68" x2="68" y2="4" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00C4FF" stop-opacity="0.45"/><stop offset="100%" stop-color="#5AAAE8" stop-opacity="0.15"/></linearGradient> </defs> <path d="M 36,4 C 36,4 42,4 52,14 C 62,24 68,36 68,36 C 68,36 68,42 58,52 C 48,62 36,68 36,68 C 36,68 30,68 20,58 C 10,48 4,36 4,36 C 4,36 4,30 14,20 C 24,10 36,4 36,4 Z" stroke="url(#v1)" stroke-width="2.2" fill="none"/> <path d="M 20,36 L 36,36" stroke="url(#v1)" stroke-width="2.8" fill="none" stroke-linecap="round"/> <path d="M 36,36 L 36,20" stroke="url(#v1)" stroke-width="2.8" fill="none" stroke-linecap="round"/> <path d="M 36,36 L 73,36" stroke="url(#v1)" stroke-width="3.2" fill="none" stroke-linecap="round"/> <path d="M 36,36 L 36,52" stroke="url(#v2)" stroke-width="2" fill="none" stroke-linecap="round"/> <circle cx="20" cy="36" r="3" fill="#5AAAE8" opacity="0.75"/> <circle cx="36" cy="36" r="5.5" fill="#0F1E3C"/><circle cx="36" cy="36" r="5.5" stroke="url(#v1)" stroke-width="1.8" fill="none"/><circle cx="36" cy="36" r="2.2" fill="#00C4FF"/> <circle cx="73" cy="36" r="4" fill="#00C4FF"/><circle cx="73" cy="36" r="7" fill="#00C4FF" opacity="0.11"/> <circle cx="36" cy="20" r="2.8" fill="#5AAAE8" opacity="0.7"/><circle cx="36" cy="52" r="2.2" fill="#5AAAE8" opacity="0.3"/> <text x="84" y="44" font-family="'Nunito',Arial,sans-serif" font-size="30" font-weight="800"><tspan fill="#FFF">Lima</tspan><tspan fill="#00C4FF" font-weight="900">IA</tspan></text> </svg></div>
+  <div class="titulo">Ferramentas</div>
+  <label class="busca"><span hidden>Buscar</span><input id="q" type="search" placeholder="Buscar" autocomplete="off" aria-label="Buscar ferramenta"/><kbd>/</kbd></label>
+  <div class="acoes">
+    <button class="hbtn" title="Trocar senha" aria-label="Trocar senha" onclick="document.getElementById('modalPwd').classList.add('open')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M12 11.5V7a4 4 0 0 1 8 0v4"/><rect x="10" y="11" width="10" height="10" rx="2"/></svg></button>
+    <button class="hbtn" title="Sair" aria-label="Sair" onclick="handleLogout()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
   </div>
 </header>
 
-<!-- Modal: trocar senha -->
 <div id="modalPwd" class="overlay" onclick="if(event.target===this)closeModal()">
   <div class="modal">
     <h2>Trocar senha</h2>
     <div id="mErr" class="modal-err"></div>
-    <div id="mOk"  class="modal-ok">Senha alterada com sucesso!</div>
+    <div id="mOk"  class="modal-ok">Senha alterada</div>
     <div>
       <label>Senha atual</label>
       <div class="field-wrap">
@@ -345,398 +128,202 @@
     </div>
   </div>
 </div>
+<main>
 
-<!-- ══ INFRAESTRUTURA · VPS ══ -->
-<section>
-  <div class="section-header">
-    <div class="section-bar"></div>
-    <div class="section-label">Infraestrutura · VPS</div>
-  </div>
-  <div class="grid">
+  <section aria-labelledby="s-Operao">
+    <h2 id="s-Operao">Operação</h2>
+    <div class="grid">
+      <a class="card" href="https://monitor.limaiatech.ia.br" target="_blank" rel="noopener" data-busca="monitor de agentes status dos agentes e emergência">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+        <span class="txt"><span class="name">Monitor de agentes</span><span class="desc">Status dos agentes e emergência</span></span>
+      </a>
+      <a class="card" href="https://empresa.limaiatech.ia.br/atendimento-virtual" target="_blank" rel="noopener" data-busca="painel do edu conversas, funil e avisos do edu">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span>
+        <span class="txt"><span class="name">Painel do Edu</span><span class="desc">Conversas, funil e avisos do Edu</span></span>
+      </a>
+      <a class="card" href="https://n8n.limaiatech.ia.br" target="_blank" rel="noopener" data-busca="n8n fluxos dos agentes e automações">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 11.2L16 6.8M8 12.8L16 17.2"/></svg></span>
+        <span class="txt"><span class="name">n8n</span><span class="desc">Fluxos dos agentes e automações</span></span>
+      </a>
+      <a class="card" href="https://evolution.limaiatech.ia.br/manager" target="_blank" rel="noopener" data-busca="evolution api conexões de whatsapp">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+        <span class="txt"><span class="name">Evolution API</span><span class="desc">Conexões de WhatsApp</span></span>
+      </a>
+      <a class="card" href="https://coolify.limaiatech.ia.br" target="_blank" rel="noopener" data-busca="coolify serviços da vps">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="5" rx="2"/><rect x="2" y="10" width="20" height="5" rx="2"/><rect x="2" y="17" width="20" height="5" rx="2"/><circle cx="7" cy="5.5" r="1" fill="currentColor" stroke="none"/><circle cx="7" cy="12.5" r="1" fill="currentColor" stroke="none"/><circle cx="7" cy="19.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+        <span class="txt"><span class="name">Coolify</span><span class="desc">Serviços da VPS</span></span>
+      </a>
+    </div>
+  </section>
 
-    <a class="card" href="https://coolify.limaiatech.ia.br" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(0,196,255,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00C4FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="5" rx="2"/><rect x="2" y="10" width="20" height="5" rx="2"/><rect x="2" y="17" width="20" height="5" rx="2"/><circle cx="7" cy="5.5" r="1" fill="#00C4FF" stroke="none"/><circle cx="7" cy="12.5" r="1" fill="#00C4FF" stroke="none"/><circle cx="7" cy="19.5" r="1" fill="#00C4FF" stroke="none"/></svg>
-      </div>
-      <div class="card-name">Coolify</div>
-      <div class="card-desc">Gerenciador de infraestrutura</div>
-    </a>
+  <section aria-labelledby="s-Negcio">
+    <h2 id="s-Negcio">Negócio</h2>
+    <div class="grid">
+      <a class="card" href="https://empresa.limaiatech.ia.br" target="_blank" rel="noopener" data-busca="painel interno hoje, comercial, leads, jurídico">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+        <span class="txt"><span class="name">Painel interno</span><span class="desc">Hoje, comercial, leads, jurídico</span></span>
+      </a>
+      <a class="card" href="https://balancinho.com.br" target="_blank" rel="noopener" data-busca="balancinho contas a pagar e a receber">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0L5 7zM19 7l-3 7a4 4 0 0 0 6 0l-3-7z"/></svg></span>
+        <span class="txt"><span class="name">Balancinho</span><span class="desc">Contas a pagar e a receber</span></span>
+      </a>
+      <a class="card" href="https://app.asaas.com" target="_blank" rel="noopener" data-busca="asaas cobrança e pagamentos (conta pf)">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/><circle cx="17" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+        <span class="txt"><span class="name">Asaas</span><span class="desc">Cobrança e pagamentos (conta PF)</span></span>
+      </a>
+      <a class="card" href="https://www.autentique.com.br" target="_blank" rel="noopener" data-busca="autentique assinatura de contratos">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l1.8 1.8L15.5 12"/></svg></span>
+        <span class="txt"><span class="name">Autentique</span><span class="desc">Assinatura de contratos</span></span>
+      </a>
+      <a class="card" href="https://tally.so/dashboard" target="_blank" rel="noopener" data-busca="tally formulários de onboarding">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg></span>
+        <span class="txt"><span class="name">Tally</span><span class="desc">Formulários de onboarding</span></span>
+      </a>
+      <a class="card" href="https://claude.ai/artifact/9chJRNKJxX94beumoXk1gF" target="_blank" rel="noopener" data-busca="manual da empresa ofertas, preços e documentos">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/><path d="M8 7h8M8 11h6"/></svg></span>
+        <span class="txt"><span class="name">Manual da empresa</span><span class="desc">Ofertas, preços e documentos</span></span>
+      </a>
+    </div>
+  </section>
 
-    <a class="card" href="https://n8n.limaiatech.ia.br" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(255,120,60,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff783c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 11.2L16 6.8M8 12.8L16 17.2"/></svg>
-      </div>
-      <div class="card-name">n8n</div>
-      <div class="card-desc">Automação de workflows</div>
-    </a>
+  <section aria-labelledby="s-IAeautomao">
+    <h2 id="s-IAeautomao">IA e automação</h2>
+    <div class="grid">
+      <a class="card" href="https://claude.ai" target="_blank" rel="noopener" data-busca="claude assistente anthropic">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+        <span class="txt"><span class="name">Claude</span><span class="desc">Assistente Anthropic</span></span>
+      </a>
+      <a class="card" href="https://platform.claude.com/dashboard" target="_blank" rel="noopener" data-busca="anthropic console api do claude">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+        <span class="txt"><span class="name">Anthropic Console</span><span class="desc">API do Claude</span></span>
+      </a>
+      <a class="card" href="https://platform.openai.com/home" target="_blank" rel="noopener" data-busca="openai platform api do edu">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></span>
+        <span class="txt"><span class="name">OpenAI Platform</span><span class="desc">API do Edu</span></span>
+      </a>
+      <a class="card" href="https://plataforma.maritaca.ai/" target="_blank" rel="noopener" data-busca="maritaca ai ia de texto da lia">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></span>
+        <span class="txt"><span class="name">Maritaca AI</span><span class="desc">IA de texto da Lia</span></span>
+      </a>
+      <a class="card" href="https://portal.azure.com/" target="_blank" rel="noopener" data-busca="azure speech transcrição de áudio em são paulo">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></span>
+        <span class="txt"><span class="name">Azure Speech</span><span class="desc">Transcrição de áudio em São Paulo</span></span>
+      </a>
+      <a class="card" href="https://aistudio.google.com" target="_blank" rel="noopener" data-busca="google ai studio voz e api do gemini">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <span class="txt"><span class="name">Google AI Studio</span><span class="desc">Voz e API do Gemini</span></span>
+      </a>
+      <a class="card" href="https://gemini.google.com" target="_blank" rel="noopener" data-busca="gemini imagens">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <span class="txt"><span class="name">Gemini</span><span class="desc">Imagens</span></span>
+      </a>
+      <a class="card" href="https://us2.make.com/organization/5678577/dashboard" target="_blank" rel="noopener" data-busca="make automações avulsas">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 12h4l5-5.2"/><path d="M11.5 12l5 5.2"/></svg></span>
+        <span class="txt"><span class="name">Make</span><span class="desc">Automações avulsas</span></span>
+      </a>
+      <a class="card" href="https://app.tactiq.io/" target="_blank" rel="noopener" data-busca="tactiq transcrição de reuniões">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg></span>
+        <span class="txt"><span class="name">Tactiq</span><span class="desc">Transcrição de reuniões</span></span>
+      </a>
+      <a class="card" href="https://aluno.iasemlimites.com/feed" target="_blank" rel="noopener" data-busca="formação ia sem limites plataforma de estudo">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+        <span class="txt"><span class="name">Formação IA sem Limites</span><span class="desc">Plataforma de estudo</span></span>
+      </a>
+    </div>
+  </section>
 
-    <a class="card" href="https://evolution.limaiatech.ia.br/manager" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(37,211,102,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#25d366" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-      </div>
-      <div class="card-name">Evolution API</div>
-      <div class="card-desc">WhatsApp API</div>
-    </a>
+  <section aria-labelledby="s-Googleeescritrio">
+    <h2 id="s-Googleeescritrio">Google e escritório</h2>
+    <div class="grid">
+      <a class="card" href="https://mail.google.com" target="_blank" rel="noopener" data-busca="gmail e-mail">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+        <span class="txt"><span class="name">Gmail</span><span class="desc">E-mail</span></span>
+      </a>
+      <a class="card" href="https://calendar.google.com" target="_blank" rel="noopener" data-busca="google agenda compromissos">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+        <span class="txt"><span class="name">Google Agenda</span><span class="desc">Compromissos</span></span>
+      </a>
+      <a class="card" href="https://drive.google.com/drive/u/0/folders/1RgMfaoWpj-sm-WIGJsKwuJkZlKYuTOs7" target="_blank" rel="noopener" data-busca="google drive arquivos">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22.56 16.25L15.5 4H8.5L1.44 16.25h21.12z" opacity=".4"/><path d="M1.44 16.25L5.5 20h13l4.06-3.75H1.44z"/><path d="M8.5 4l-7 12.25M15.5 4l7 12.25M8.5 4h7"/></svg></span>
+        <span class="txt"><span class="name">Google Drive</span><span class="desc">Arquivos</span></span>
+      </a>
+      <a class="card" href="https://docs.google.com" target="_blank" rel="noopener" data-busca="google docs documentos">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>
+        <span class="txt"><span class="name">Google Docs</span><span class="desc">Documentos</span></span>
+      </a>
+      <a class="card" href="https://docs.google.com/spreadsheets/u/2/" target="_blank" rel="noopener" data-busca="google planilhas planilhas">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>
+        <span class="txt"><span class="name">Google Planilhas</span><span class="desc">Planilhas</span></span>
+      </a>
+      <a class="card" href="https://app.todoist.com" target="_blank" rel="noopener" data-busca="todoist tarefas">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+        <span class="txt"><span class="name">Todoist</span><span class="desc">Tarefas</span></span>
+      </a>
+      <a class="card" href="https://www.canva.com" target="_blank" rel="noopener" data-busca="canva peças da marca">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 13.5c0 2 1.5 3.5 3.5 3.5S15 15.5 15 13c0-1.8-1.2-3-2.7-3-1.1 0-1.8.7-1.8 1.5 0 .6.4 1 1 1 .5 0 .8-.3.9-.7"/></svg></span>
+        <span class="txt"><span class="name">Canva</span><span class="desc">Peças da marca</span></span>
+      </a>
+      <a class="card" href="https://console.cloud.google.com/welcome?project=lima-ia-tech-oficial&amp;authuser=2" target="_blank" rel="noopener" data-busca="google cloud projeto lima-ia-tech-oficial">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <span class="txt"><span class="name">Google Cloud</span><span class="desc">Projeto lima-ia-tech-oficial</span></span>
+      </a>
+    </div>
+  </section>
 
-    <a class="card" href="https://monitor.limaiatech.ia.br" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(0,196,255,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00C4FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-      </div>
-      <div class="card-name">Monitor de Agentes</div>
-      <div class="card-desc">Dashboard de agentes IA</div>
-    </a>
+  <section aria-labelledby="s-Presena">
+    <h2 id="s-Presena">Presença</h2>
+    <div class="grid">
+      <a class="card" href="https://limaiatech.ia.br" target="_blank" rel="noopener" data-busca="site limaiatech.ia.br">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+        <span class="txt"><span class="name">Site</span><span class="desc">limaiatech.ia.br</span></span>
+      </a>
+      <a class="card" href="https://search.google.com/search-console" target="_blank" rel="noopener" data-busca="search console busca do google no site">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/></svg></span>
+        <span class="txt"><span class="name">Search Console</span><span class="desc">Busca do Google no site</span></span>
+      </a>
+      <a class="card" href="https://www.instagram.com/limaiatech/" target="_blank" rel="noopener" data-busca="instagram @limaiatech">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg></span>
+        <span class="txt"><span class="name">Instagram</span><span class="desc">@limaiatech</span></span>
+      </a>
+      <a class="card" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener" data-busca="linkedin perfil e posts">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="12" y="16.5" font-family="Arial, sans-serif" font-size="11" font-weight="800" fill="currentColor" text-anchor="middle">in</text></svg></span>
+        <span class="txt"><span class="name">LinkedIn</span><span class="desc">Perfil e posts</span></span>
+      </a>
+      <a class="card" href="https://business.google.com/" target="_blank" rel="noopener" data-busca="google meu negócio perfil da empresa no google">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <span class="txt"><span class="name">Google Meu Negócio</span><span class="desc">Perfil da empresa no Google</span></span>
+      </a>
+    </div>
+  </section>
 
-    <a class="card" href="https://hpanel.hostinger.com" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(154,105,254,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9a69fe" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-      </div>
-      <div class="card-name">hPanel Hostinger</div>
-      <div class="card-desc">Painel da VPS</div>
-    </a>
-
-    <a class="card" href="https://dash.cloudflare.com" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(249,160,49,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f9a031" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      </div>
-      <div class="card-name">Cloudflare</div>
-      <div class="card-desc">DNS e segurança</div>
-    </a>
-
-  </div>
-</section>
-
-<!-- ══ IA & AUTOMAÇÃO ══ -->
-<section>
-  <div class="section-header">
-    <div class="section-bar"></div>
-    <div class="section-label">IA & Automação</div>
-  </div>
-  <div class="grid">
-
-    <a class="card" href="https://claude.ai" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(207,150,100,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#cf9664" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-      </div>
-      <div class="card-name">Claude</div>
-      <div class="card-desc">IA generativa Anthropic</div>
-    </a>
-
-    <a class="card" href="https://platform.claude.com/dashboard" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(207,150,100,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#cf9664" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-      </div>
-      <div class="card-name">Anthropic Console</div>
-      <div class="card-desc">Console de APIs Claude</div>
-    </a>
-
-    <a class="card" href="https://chatgpt.com" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(16,163,127,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10a37f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><circle cx="9" cy="10" r="1" fill="#10a37f" stroke="none"/><circle cx="12" cy="10" r="1" fill="#10a37f" stroke="none"/><circle cx="15" cy="10" r="1" fill="#10a37f" stroke="none"/></svg>
-      </div>
-      <div class="card-name">ChatGPT</div>
-      <div class="card-desc">IA generativa OpenAI</div>
-    </a>
-
-    <a class="card" href="https://platform.openai.com/home" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(16,163,127,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10a37f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-      </div>
-      <div class="card-name">OpenAI Platform</div>
-      <div class="card-desc">Console de APIs OpenAI</div>
-    </a>
-
-    <a class="card" href="https://www.perplexity.ai/" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(0,196,255,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00C4FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      </div>
-      <div class="card-name">Perplexity</div>
-      <div class="card-desc">Busca com IA</div>
-    </a>
-
-    <a class="card" href="https://gemini.google.com" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(66,133,244,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-      </div>
-      <div class="card-name">Gemini</div>
-      <div class="card-desc">IA generativa Google</div>
-    </a>
-
-    <a class="card" href="https://platform.agentor.app/" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(90,170,232,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5AAAE8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1" fill="#5AAAE8" stroke="none"/></svg>
-      </div>
-      <div class="card-name">Agentor</div>
-      <div class="card-desc">Plataforma de agentes</div>
-    </a>
-
-    <a class="card" href="https://us2.make.com/organization/5678577/dashboard" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(155,81,224,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9b51e0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 12h4l5-5.2"/><path d="M11.5 12l5 5.2"/></svg>
-      </div>
-      <div class="card-name">Make</div>
-      <div class="card-desc">Automação de fluxos (cenários)</div>
-    </a>
-
-    <a class="card" href="https://plataforma.maritaca.ai/" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(39,174,96,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg>
-      </div>
-      <div class="card-name">Maritaca AI</div>
-      <div class="card-desc">IA de texto no Brasil (em teste)</div>
-    </a>
-
-    <a class="card" href="https://portal.azure.com/" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(0,120,212,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0078d4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
-      </div>
-      <div class="card-name">Azure Speech</div>
-      <div class="card-desc">Transcrição de áudio em São Paulo (em teste)</div>
-    </a>
-
-  </div>
-</section>
-
-<!-- ══ GOOGLE ══ -->
-<section>
-  <div class="section-header">
-    <div class="section-bar"></div>
-    <div class="section-label">Google</div>
-  </div>
-  <div class="grid">
-
-    <a class="card" href="https://console.cloud.google.com/welcome?project=lima-ia-tech-oficial&authuser=2" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(66,133,244,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-      </div>
-      <div class="card-name">Google Cloud</div>
-      <div class="card-desc">Console GCP · lima-ia-tech-oficial</div>
-    </a>
-
-    <a class="card" href="https://aistudio.google.com" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(66,133,244,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-      </div>
-      <div class="card-name">Google AI Studio</div>
-      <div class="card-desc">Console de APIs Gemini</div>
-    </a>
-
-    <a class="card" href="https://mail.google.com" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(234,67,53,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ea4335" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      </div>
-      <div class="card-name">Gmail</div>
-      <div class="card-desc">E-mail</div>
-    </a>
-
-    <a class="card" href="https://calendar.google.com" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(52,168,83,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34a853" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      </div>
-      <div class="card-name">Google Calendar</div>
-      <div class="card-desc">Agenda e compromissos</div>
-    </a>
-
-    <a class="card" href="https://drive.google.com/drive/u/0/folders/1RgMfaoWpj-sm-WIGJsKwuJkZlKYuTOs7" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(66,133,244,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22.56 16.25L15.5 4H8.5L1.44 16.25h21.12z" opacity=".4"/><path d="M1.44 16.25L5.5 20h13l4.06-3.75H1.44z"/><path d="M8.5 4l-7 12.25M15.5 4l7 12.25M8.5 4h7"/></svg>
-      </div>
-      <div class="card-name">Google Drive</div>
-      <div class="card-desc">Armazenamento e arquivos</div>
-    </a>
-
-    <a class="card" href="https://docs.google.com" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(66,133,244,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-      </div>
-      <div class="card-name">Google Docs</div>
-      <div class="card-desc">Documentos online</div>
-    </a>
-
-    <a class="card" href="https://docs.google.com/spreadsheets/u/2/" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(66,133,244,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-      </div>
-      <div class="card-name">Google Sheets</div>
-      <div class="card-desc">Planilhas online</div>
-    </a>
-
-  </div>
-</section>
-
-<!-- ══ DEV & DEPLOY ══ -->
-<section>
-  <div class="section-header">
-    <div class="section-bar"></div>
-    <div class="section-label">Dev & Deploy</div>
-  </div>
-  <div class="grid">
-
-    <a class="card" href="https://github.com/LimaIAtech" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(235,242,251,0.07);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EBF2FB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-      </div>
-      <div class="card-name">GitHub</div>
-      <div class="card-desc">Repositórios LimaIAtech</div>
-    </a>
-
-    <a class="card" href="https://vercel.com/limaiatech" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(235,242,251,0.07);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 19.5h20L12 2z" stroke="#EBF2FB" stroke-width="1.8" stroke-linejoin="round"/></svg>
-      </div>
-      <div class="card-name">Vercel</div>
-      <div class="card-desc">Deploy e hospedagem web</div>
-    </a>
-
-    <a class="card" href="https://resend.com/overview" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(235,242,251,0.07);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EBF2FB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-      </div>
-      <div class="card-name">Resend</div>
-      <div class="card-desc">E-mail transacional</div>
-    </a>
-
-  </div>
-</section>
-
-<!-- ══ NEGÓCIO ══ -->
-<section>
-  <div class="section-header">
-    <div class="section-bar"></div>
-    <div class="section-label">Negócio</div>
-  </div>
-  <div class="grid">
-
-    <a class="card" href="https://claude.ai/artifact/9chJRNKJxX94beumoXk1gF" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(0,196,255,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00C4FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/><path d="M8 7h8M8 11h6"/></svg>
-      </div>
-      <div class="card-name">Manual da empresa</div>
-      <div class="card-desc">O que fazemos, preços e onde está cada documento</div>
-    </a>
-
-    <a class="card" href="https://empresa.limaiatech.ia.br" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(0,196,255,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00C4FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
-      </div>
-      <div class="card-name">Painel Interno</div>
-      <div class="card-desc">Financeiro + Jurídico Lima IA tech</div>
-    </a>
-
-    <a class="card" href="https://app.asaas.com" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(0,168,120,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00a878" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/><circle cx="17" cy="15" r="1.4" fill="#00a878" stroke="none"/></svg>
-      </div>
-      <div class="card-name">Asaas</div>
-      <div class="card-desc">Cobrança e pagamentos (conta PF)</div>
-    </a>
-
-    <a class="card" href="https://www.autentique.com.br" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(255,93,93,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff5d5d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l1.8 1.8L15.5 12"/></svg>
-      </div>
-      <div class="card-name">Autentique</div>
-      <div class="card-desc">Assinatura eletrônica</div>
-    </a>
-
-    <a class="card" href="https://www.notion.so" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(235,242,251,0.07);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EBF2FB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
-      </div>
-      <div class="card-name">Notion</div>
-      <div class="card-desc">Gestão e organização do negócio</div>
-    </a>
-
-    <a class="card" href="https://tally.so/dashboard" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(235,242,251,0.07);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EBF2FB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
-      </div>
-      <div class="card-name">Tally so</div>
-      <div class="card-desc">Formulários e pesquisas</div>
-    </a>
-
-    <a class="card" href="https://aluno.iasemlimites.com/feed" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(0,196,255,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00C4FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-      </div>
-      <div class="card-name">Formação IA</div>
-      <div class="card-desc">IA sem Limites · plataforma</div>
-    </a>
-
-  </div>
-</section>
-
-<!-- ══ REDES SOCIAIS ══ -->
-<section>
-  <div class="section-header">
-    <div class="section-bar"></div>
-    <div class="section-label">Redes Sociais</div>
-  </div>
-  <div class="grid">
-
-    <a class="card" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(10,102,194,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="#0A66C2" stroke-width="1.8"/><text x="12" y="16.5" font-family="Arial, sans-serif" font-size="11" font-weight="800" fill="#0A66C2" text-anchor="middle">in</text></svg>
-      </div>
-      <div class="card-name">LinkedIn</div>
-      <div class="card-desc">Perfil pessoal · posts</div>
-    </a>
-
-    <a class="card" href="https://www.instagram.com/limaiatech/" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(225,48,108,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="0.8" fill="#E1306C" stroke="none"/></svg>
-      </div>
-      <div class="card-name">Instagram</div>
-      <div class="card-desc">@limaiatech</div>
-    </a>
-
-    <a class="card" href="https://business.google.com/" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(66,133,244,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-      </div>
-      <div class="card-name">Google Meu Negócio</div>
-      <div class="card-desc">Perfil da empresa no Google</div>
-    </a>
-
-  </div>
-</section>
-
-<!-- ══ PRODUTIVIDADE ══ -->
-<section>
-  <div class="section-header">
-    <div class="section-bar"></div>
-    <div class="section-label">Produtividade</div>
-  </div>
-  <div class="grid">
-
-    <a class="card" href="https://app.todoist.com" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(228,67,50,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e44332" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      </div>
-      <div class="card-name">Todoist</div>
-      <div class="card-desc">Tarefas e backlog</div>
-    </a>
-
-    <a class="card" href="https://www.canva.com" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(125,42,232,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7d2ae8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 13.5c0 2 1.5 3.5 3.5 3.5S15 15.5 15 13c0-1.8-1.2-3-2.7-3-1.1 0-1.8.7-1.8 1.5 0 .6.4 1 1 1 .5 0 .8-.3.9-.7"/></svg>
-      </div>
-      <div class="card-name">Canva</div>
-      <div class="card-desc">Design e materiais de marca</div>
-    </a>
-
-    <a class="card" href="https://app.tactiq.io/" target="_blank" rel="noopener">
-      <div class="card-icon" style="background:rgba(90,170,232,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5AAAE8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1" fill="#5AAAE8" stroke="none"/></svg>
-      </div>
-      <div class="card-name">Tactiq</div>
-      <div class="card-desc">Transcrições em tempo real</div>
-    </a>
-
-  </div>
-</section>
-
+  <section aria-labelledby="s-Basetcnica">
+    <h2 id="s-Basetcnica">Base técnica</h2>
+    <div class="grid">
+      <a class="card" href="https://hpanel.hostinger.com" target="_blank" rel="noopener" data-busca="hostinger painel da vps">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+        <span class="txt"><span class="name">Hostinger</span><span class="desc">Painel da VPS</span></span>
+      </a>
+      <a class="card" href="https://dash.cloudflare.com" target="_blank" rel="noopener" data-busca="cloudflare dns, segurança e backup r2">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <span class="txt"><span class="name">Cloudflare</span><span class="desc">DNS, segurança e backup R2</span></span>
+      </a>
+      <a class="card" href="https://github.com/LimaIAtech" target="_blank" rel="noopener" data-busca="github repositórios limaiatech">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></span>
+        <span class="txt"><span class="name">GitHub</span><span class="desc">Repositórios LimaIAtech</span></span>
+      </a>
+      <a class="card" href="https://vercel.com/limaiatech" target="_blank" rel="noopener" data-busca="vercel painéis e site">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 19.5h20L12 2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+        <span class="txt"><span class="name">Vercel</span><span class="desc">Painéis e site</span></span>
+      </a>
+      <a class="card" href="https://resend.com/overview" target="_blank" rel="noopener" data-busca="resend e-mail transacional">
+        <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>
+        <span class="txt"><span class="name">Resend</span><span class="desc">E-mail transacional</span></span>
+      </a>
+    </div>
+  </section>
+  <p class="vazio" id="vazio">Nada encontrado</p>
+</main>
 </div>
-
 <script>
 async function handleLogout() {
   await fetch('/api/logout', { method: 'POST' });
@@ -809,6 +396,24 @@ async function handleChangePwd() {
   btn.textContent = 'Salvar';
 }
 </script>
+<script>
+  const q = document.getElementById('q');
+  const cards = [...document.querySelectorAll('.card')];
+  const filtra = () => {
+    const t = q.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    let n = 0;
+    cards.forEach(c => { const ok = !t || c.dataset.busca.normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(t); c.hidden = !ok; if (ok) n++; });
+    document.querySelectorAll('main section').forEach(s => { s.hidden = !s.querySelector('.card:not([hidden])'); });
+    document.getElementById('vazio').style.display = n ? 'none' : 'block';
+  };
+  q.addEventListener('input', filtra);
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const c = cards.find(c => !c.hidden); if (c) window.open(c.href, '_blank', 'noopener'); }
+    if (e.key === 'Escape') { q.value = ''; filtra(); q.blur(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== q && !document.querySelector('.overlay.open')) { e.preventDefault(); q.focus(); }
+  });
+</script>
 </body>
 </html>
-
